@@ -1,4 +1,3 @@
-// src/pages/Users.jsx
 import React, { useEffect, useState } from "react";
 import UserForm from "../components/UserForm";
 import UserList from "../components/UserList";
@@ -8,9 +7,7 @@ export default function UsersPage() {
   const [users, setUsers] = useState([]);
   const [editing, setEditing] = useState(null);
 
-  useEffect(() => {
-    setUsers(loadUsers());
-  }, []);
+  useEffect(() => setUsers(loadUsers()), []);
 
   const handleSave = (user) => {
     if (users.some(u => u.id === user.id)) updateUser(user);
@@ -26,14 +23,16 @@ export default function UsersPage() {
   };
 
   return (
-    <div className="container py-3">
-      <h3>Gerenciar Usuários</h3>
-      <div className="row">
-        <div className="col-md-5">
-          <UserForm onSave={handleSave} editingUser={editing} onCancel={() => setEditing(null)} />
-        </div>
-        <div className="col-md-7">
-          <UserList users={users} onEdit={(u) => setEditing(u)} onDelete={handleDelete} />
+    <div className="container">
+      <div className="py-3">
+        <h3 className="mb-3">Gerenciar Usuários</h3>
+        <div className="row g-3">
+          <div className="col-lg-5">
+            <UserForm onSave={handleSave} editingUser={editing} onCancel={() => setEditing(null)} />
+          </div>
+          <div className="col-lg-7">
+            <UserList users={users} onEdit={(u) => setEditing(u)} onDelete={handleDelete} />
+          </div>
         </div>
       </div>
     </div>

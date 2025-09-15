@@ -1,4 +1,3 @@
-// src/components/UserForm.jsx
 import React, { useEffect, useState } from "react";
 
 const empty = {
@@ -70,54 +69,64 @@ export default function UserForm({ onSave, editingUser, onCancel }) {
     setForm(empty);
   };
 
+  const inputClass = (field) => `form-control ${errors[field] ? "is-invalid" : ""}`;
+
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="mb-2">
-        <label>Nome completo</label>
-        <input name="name" className="form-control" value={form.name} onChange={handleChange} />
-        {errors.name && <small className="text-danger">{errors.name}</small>}
-      </div>
+    <div className="card shadow-sm">
+      <div className="card-body">
+        <h5 className="card-title mb-3">{form.id ? "Editar Usuário" : "Novo Usuário"}</h5>
 
-      <div className="mb-2">
-        <label>CPF</label>
-        <input name="cpf" className="form-control" value={form.cpf} onChange={handleChange} placeholder="000.000.000-00" />
-        {errors.cpf && <small className="text-danger">{errors.cpf}</small>}
-      </div>
+        <form onSubmit={handleSubmit} noValidate>
+          <div className="mb-3">
+            <label className="form-label">Nome completo</label>
+            <input name="name" className={inputClass("name")} value={form.name} onChange={handleChange} />
+            {errors.name && <div className="invalid-feedback">{errors.name}</div>}
+          </div>
 
-      <div className="mb-2">
-        <label>Telefone</label>
-        <input name="phone" className="form-control" value={form.phone} onChange={handleChange} placeholder="(00) 00000-0000" />
-        {errors.phone && <small className="text-danger">{errors.phone}</small>}
-      </div>
+          <div className="row">
+            <div className="mb-3 col-md-6">
+              <label className="form-label">CPF</label>
+              <input name="cpf" className={inputClass("cpf")} value={form.cpf} onChange={handleChange} placeholder="000.000.000-00" />
+              {errors.cpf && <div className="invalid-feedback">{errors.cpf}</div>}
+            </div>
+            <div className="mb-3 col-md-6">
+              <label className="form-label">Telefone</label>
+              <input name="phone" className={inputClass("phone")} value={form.phone} onChange={handleChange} placeholder="(00) 00000-0000" />
+              {errors.phone && <div className="invalid-feedback">{errors.phone}</div>}
+            </div>
+          </div>
 
-      <div className="mb-2">
-        <label>E-mail</label>
-        <input name="email" className="form-control" value={form.email} onChange={handleChange} />
-        {errors.email && <small className="text-danger">{errors.email}</small>}
-      </div>
+          <div className="mb-3">
+            <label className="form-label">E-mail</label>
+            <input name="email" type="email" className={inputClass("email")} value={form.email} onChange={handleChange} />
+            {errors.email && <div className="invalid-feedback">{errors.email}</div>}
+          </div>
 
-      <div className="mb-2">
-        <label>Confirmar e-mail</label>
-        <input name="confirmEmail" className="form-control" value={form.confirmEmail} onChange={handleChange} />
-        {errors.confirmEmail && <small className="text-danger">{errors.confirmEmail}</small>}
-      </div>
+          <div className="mb-3">
+            <label className="form-label">Confirmar e-mail</label>
+            <input name="confirmEmail" type="email" className={inputClass("confirmEmail")} value={form.confirmEmail} onChange={handleChange} />
+            {errors.confirmEmail && <div className="invalid-feedback">{errors.confirmEmail}</div>}
+          </div>
 
-      <div className="mb-2">
-        <label>Senha</label>
-        <input type="password" name="password" className="form-control" value={form.password} onChange={handleChange} />
-        {errors.password && <small className="text-danger">{errors.password}</small>}
-      </div>
+          <div className="row">
+            <div className="mb-3 col-md-6">
+              <label className="form-label">Senha</label>
+              <input name="password" type="password" className={inputClass("password")} value={form.password} onChange={handleChange} />
+              {errors.password && <div className="invalid-feedback">{errors.password}</div>}
+            </div>
+            <div className="mb-3 col-md-6">
+              <label className="form-label">Confirmar senha</label>
+              <input name="confirmPassword" type="password" className={inputClass("confirmPassword")} value={form.confirmPassword} onChange={handleChange} />
+              {errors.confirmPassword && <div className="invalid-feedback">{errors.confirmPassword}</div>}
+            </div>
+          </div>
 
-      <div className="mb-2">
-        <label>Confirmar senha</label>
-        <input type="password" name="confirmPassword" className="form-control" value={form.confirmPassword} onChange={handleChange} />
-        {errors.confirmPassword && <small className="text-danger">{errors.confirmPassword}</small>}
+          <div className="d-flex justify-content-end gap-2">
+            {onCancel && <button type="button" className="btn btn-outline-secondary" onClick={onCancel}>Cancelar</button>}
+            <button type="submit" className="btn btn-primary">{form.id ? "Atualizar" : "Salvar"}</button>
+          </div>
+        </form>
       </div>
-
-      <div className="d-flex gap-2">
-        <button type="submit" className="btn btn-primary">Salvar</button>
-        {onCancel && <button type="button" className="btn btn-secondary" onClick={onCancel}>Cancelar</button>}
-      </div>
-    </form>
+    </div>
   );
 }
