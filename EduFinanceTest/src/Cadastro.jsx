@@ -4,7 +4,8 @@ function SignUpForm() {
   const [state, setState] = React.useState({
     name: "",
     email: "",
-    password: ""
+    password: "",
+    confirmpassword: ""
   });
 
   const handleChange = (evt) => {
@@ -18,13 +19,7 @@ function SignUpForm() {
   const handleOnSubmit = (evt) => {
     evt.preventDefault();
 
-    const { name, email, password } = state;
-
-    // Validação básica
-    if (!name || !email || !password) {
-      alert("Por favor, preencha todos os campos.");
-      return;
-    }
+    const { name, email, password, confirmpassword } = state;
 
     if (!email.includes("@") || !email.includes(".")) {
       alert("Por favor, insira um email válido.");
@@ -36,53 +31,110 @@ function SignUpForm() {
       return;
     }
 
+    if (password !== confirmpassword) {
+      alert("As senhas não coincidem!");
+      return;
+    }
+
     alert(
-      `Cadastro realizado!\nNome: ${name}\nEmail: ${email}\nSenha: ${'  ******'}`
+      `Cadastro realizado!`
     );
+    
 
     // Resetar campos
-    setState({ name: "", email: "", password: "" });
+    setState({ name: "", email: "", password: "", confirmpassword: "", telefone: "", cpf: "" });
   };
+
+  
 
   return (
     <div className="form-container sign-up-container">
-      <form onSubmit={handleOnSubmit}>
-        <h1>Criar Conta</h1>
-        <div className="social-container">
-          <a href="#" className="social">
-            <i className="fab fa-facebook-f" />
-          </a>
-          <a href="#" className="social">
-            <i className="fab fa-google-plus-g" />
-          </a>
-          <a href="#" className="social">
-            <i className="fab fa-linkedin-in" />
-          </a>
-        </div>
-        <span>ou use seu email para se registrar</span>
-        <input
-          type="text"
-          name="name"
-          value={state.name}
-          onChange={handleChange}
-          placeholder="Nome"
-        />
-        <input
-          type="email"
-          name="email"
-          value={state.email}
-          onChange={handleChange}
-          placeholder="Email"
-        />
-        <input
-          type="password"
-          name="password"
-          value={state.password}
-          onChange={handleChange}
-          placeholder="Senha"
-        />
-        <a href="Login.jsx">Já Possui uma conta? Faça login</a>
-        <button type="submit">Cadastre-se</button>
+  <form onSubmit={handleOnSubmit}>
+    <h1 className="h1Cadastro">Criar Conta</h1>
+
+    <div className="mb-1 text-start w-100">
+      <label htmlFor="name" className="form-label mb-0">Nome*</label>
+      <input
+        type="text"
+        className="form-control"
+        name="name"
+        id="name"
+        value={state.name}
+        onChange={handleChange}
+        required
+      />
+    </div>
+
+    <div className="mb-2 text-start w-100">
+      <label htmlFor="email" className="form-label mb-0">Email*</label>
+      <input
+        type="email"
+        className="form-control"
+        name="email"
+        id="email"
+        value={state.email}
+        onChange={handleChange}
+        required
+      />
+    </div>
+
+    <div className="mb-2 text-start w-100">
+      <label htmlFor="password" className="form-label mb-0">Senha*</label>
+      <input
+        type="password"
+        className="form-control"
+        name="password"
+        id="password"
+        value={state.password}
+        onChange={handleChange}
+        required
+      />
+    </div>
+
+    <div className="mb-2 text-start w-100">
+      <label htmlFor="confirmpassword" className="form-label mb-0">Confirmar Senha*</label>
+      <input
+        type="password"
+        className="form-control"
+        name="confirmpassword"
+        id="confirmpassword"
+        value={state.confirmpassword}
+        onChange={handleChange}
+        required
+      />
+    </div>
+
+    <div className="mb-2 text-start w-100">
+      <label htmlFor="telefone" className="form-label mb-0">Telefone*</label>
+      <input
+        type="text"
+        className="form-control"
+        name="telefone"
+        id="telefone"
+        value={state.telefone}
+        onChange={handleChange}
+      />
+    </div>
+
+    <div className="mb-2 text-start w-100">
+      <label htmlFor="cpf" className="form-label mb-0">CPF*</label>
+      <input
+        type="text"
+        className="form-control"
+        name="cpf"
+        id="cpf"
+        value={state.cpf}
+        onChange={handleChange}
+      />
+    </div>
+
+        <a href="Login.jsx" className="text-decoration-none">
+          Já Possui uma conta? Faça login
+        </a>
+
+        <button type="submit" className="btn mt-3">
+          Cadastre-se
+        </button>
       </form>
     </div>
   );

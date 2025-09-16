@@ -2,10 +2,11 @@ import React, { useState } from "react";
 import "./styles.css";
 import SignInForm from "./Login";
 import SignUpForm from "./Cadastro";
-import ForgotPassword from "./EsqueceuSenha"; // 👈 novo import
+import Logo from "./assets/Coruja1.png";
+import Logo2 from "./assets/Coruja3.png";
+
 
 export default function App() {
-  const [view, setView] = useState("auth"); // "welcome", "auth", "forgot"
   const [type, setType] = useState("Entrar");
 
   const handleOnClick = (text) => {
@@ -14,27 +15,33 @@ export default function App() {
     }
   };
 
-  // 👉 renderização condicional
-  if (view === "forgot") {
-    return <EsqueceuSenha onBack={() => setView("auth")} />;
-  }
-
   const containerClass =
     "container " + (type === "Cadastre-se" ? "right-panel-active" : "");
 
   return (
-    <div className="App">
+    <div className="App d-flex justify-content-center align-items-center vh-100">
       <div className={containerClass} id="container">
+        {/* Cadastro */}
         <SignUpForm />
-        <SignInForm onForgotPassword={() => setView("forgot")} />
 
+        {/* Login */}
+        <SignInForm />
+
+        {/* Painéis laterais (overlay) */}
         <div className="overlay-container">
           <div className="overlay">
+            {/* Painel da esquerda (Login) */}
             <div className="overlay-panel overlay-left">
-              <h1>Bem-vindo de volta!</h1>
-              <p>Para continuar conectado conosco, faça login com suas informações</p>
+              <img
+                src={Logo2}
+                alt="Logo Edu Finance"
+                style={{ width: "190px", marginBottom: "20px" }}
+              />
+               <h1 className="mb-3">Seja bem-vindo a EduFinance!</h1>
+              
+              <p className="my-3">Para continuar conectado conosco, faça login com suas informações</p>
               <button
-                className="ghost"
+                className="ghost btn"
                 id="Entrar"
                 onClick={() => handleOnClick("Entrar")}
               >
@@ -42,11 +49,17 @@ export default function App() {
               </button>
             </div>
 
+            {/* Painel da direita (Cadastro) */}
             <div className="overlay-panel overlay-right">
-              <h1>Olá, amigo!</h1>
-              <p>Entre com seu e-mail e comece sua jornada conosco</p>
+              <img
+                src={Logo}
+                alt="Logo Edu Finance"
+                style={{ width: "150px", marginBottom: "20px" }}
+              />
+              <h1 className="mb-3">Bem-vindo de volta!</h1>
+              <p className="my-3">Ainda não possui cadastro? Clique no botão abaixo</p>
               <button
-                className="ghost"
+                className="ghost btn"
                 id="Cadastre-se"
                 onClick={() => handleOnClick("Cadastre-se")}
               >
